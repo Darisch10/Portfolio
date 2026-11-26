@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Briefing de logo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: conversa amigável de estúdio, calma, sem jargão de design
+   IDEA: a folha de construção onde uma logo é desenhada (grade, círculos, guias)
+   PICTURE: desenho de construção de marca em SVG, com uma forma sólida em azul caneta
+   COLOUR and TYPE: papel branco, tinta grafite, azul cobalto como acento; Archivo
+   LAYOUT: uma coluna calma de 640px, barra de progresso fixa, envio no fim */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f7f7f3,#111214);--card:light-dark(#ffffff,#1a1b1f);
+  --ink:light-dark(#151515,#efeee9);--muted:light-dark(#5f5f5a,#a5a49d);
+  --line:light-dark(#e3e2dc,#2c2d33);--acc:light-dark(#2b44ff,#8796ff);
+  --acc-ink:light-dark(#ffffff,#0e1030);--soft:light-dark(#eef0ff,#1e2240);--erro:light-dark(#c4262e,#ff8a8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Archivo",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-padding-top:64px}
+.wrap{width:min(640px,100% - 32px);margin-inline:auto}
+
+/* Topo */
+header{background:var(--card);border-bottom:1px solid var(--line);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px}
+.topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:24px;align-items:center;padding:clamp(32px,6vw,56px) 0 clamp(28px,5vw,44px)}
+h1{font-weight:800;font-size:clamp(34px,7vw,50px);line-height:1.02;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.intro{color:var(--muted);margin:0;max-width:40ch;background:var(--card);box-shadow:0 0 0 6px var(--card)}
+.intro b{color:var(--ink);font-weight:600}
+.desenho{width:100%;height:auto;display:block}
+.desenho .g{fill:none;stroke:var(--muted);stroke-width:1;opacity:.55}
+.desenho .gd{fill:none;stroke:var(--acc);stroke-width:1;stroke-dasharray:4 4;opacity:.8}
+.desenho .m{fill:var(--acc)}
+.desenho .p{fill:var(--card);stroke:var(--acc);stroke-width:1.5}
+
+/* Progresso */
+.prog{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.prog .wrap{display:flex;align-items:center;gap:14px;height:48px;font-size:14px;color:var(--muted)}
+.barra{flex:1;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--acc);border-radius:9px;transition:width .4s ease}
+#cont{white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* Perguntas */
+form{padding:clamp(24px,5vw,40px) 0 24px}
+.q{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:20px clamp(16px,4vw,24px) 22px;margin:0 0 14px;transition:border-color .25s}
+.q:focus-within{border-color:var(--acc)}
+.q.ok .n{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+legend,.lb{display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:18px;line-height:1.35;padding:0;margin:0 0 10px;float:left;width:100%}
+.q>*:nth-child(2){clear:both}
+.n{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);font-size:13px;font-weight:600;margin-top:-1px;transition:background .25s,color .25s}
+.dica{color:var(--muted);font-size:15px;margin:0 0 12px;clear:both}
+textarea,input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;resize:vertical}
+textarea{min-height:96px;field-sizing:content;max-height:420px}
+textarea:focus,input:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+::placeholder{color:var(--muted);opacity:.75}
+
+/* Escalas: um lado em cada linha */
+.escala{display:grid;gap:10px;clear:both}
+.par{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:999px;padding:4px;background:var(--bg)}
+.par input{position:absolute;opacity:0;pointer-events:none}
+.par label{display:grid;place-items:center;min-height:44px;border-radius:999px;font-size:15px;font-weight:500;cursor:pointer;color:var(--muted);transition:background .2s,color .2s;text-align:center;padding:0 8px}
+.par input:checked+label{background:var(--acc);color:var(--acc-ink)}
+.par input:focus-visible+label{outline:2px solid var(--acc);outline-offset:2px}
+
+/* Chips de lugares */
+.chips{display:flex;flex-wrap:wrap;gap:8px;clear:both;margin-bottom:12px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;font-size:15px;cursor:pointer;background:var(--bg);transition:background .2s,color .2s,border-color .2s}
+.chips input:checked+label{background:var(--soft);border-color:var(--acc);color:var(--acc);font-weight:600}
+.chips input:focus-visible+label{outline:2px solid var(--acc);outline-offset:2px}
+
+/* Botões */
+.acoes{padding:8px 0 40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:0;font:600 16px "Archivo",sans-serif;cursor:pointer;text-decoration:none;background:var(--acc);color:var(--acc-ink);transition:transform .2s,filter .2s;width:100%}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.98)}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.nota{font-size:14px;color:var(--muted);text-align:center;margin:12px 0 0}
+.erro{color:var(--erro);font-size:14px;margin:8px 0 0;display:none}
+.q.falta{border-color:var(--erro)}.q.falta .erro{display:block}
+
+/* Envio */
+#envio{display:none;padding:0 0 56px}
+#envio.on{display:block}
+.pronto{background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:clamp(20px,4vw,28px)}
+.pronto h2{font-size:26px;line-height:1.1;margin:0 0 8px;font-weight:800}
+.pronto p{margin:0 0 16px;color:var(--muted)}
+.pronto .bts{display:grid;gap:10px;margin-top:16px}
+#texto{min-height:160px;font-size:14px;line-height:1.5}
+#aviso{min-height:20px}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:0 0 40px}
+@media(min-width:601px){.acoes .btn{width:auto}}
+@media(max-width:600px){.topo{grid-template-columns:1fr}.desenho{max-width:200px;order:-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap topo">
+    <div>
+      <h1>Vamos criar a tua logo</h1>
+      <p class="intro">São <b>10 perguntas rápidas</b> sobre o teu negócio. Não existe resposta certa, responde do teu jeito. Se preferir falar, usa o <b>microfone do teclado</b> do celular.</p>
+    </div>
+    <svg class="desenho" viewBox="0 0 200 200" role="img" aria-label="Desenho de construção de uma logo">
+      <rect class="g" x="20" y="20" width="160" height="160"/>
+      <line class="g" x1="100" y1="10" x2="100" y2="190"/><line class="g" x1="10" y1="100" x2="190" y2="100"/>
+      <line class="g" x1="20" y1="20" x2="180" y2="180"/><line class="g" x1="180" y1="20" x2="20" y2="180"/>
+      <circle class="gd" cx="100" cy="100" r="80"/><circle class="gd" cx="100" cy="100" r="49"/>
+      <circle class="g" cx="70" cy="100" r="30"/><circle class="g" cx="130" cy="100" r="30"/>
+      <path class="m" d="M100 51a49 49 0 0 1 0 98a30 30 0 0 1 0-60a19 19 0 0 0 0-38z"/>
+      <circle class="m" cx="70" cy="100" r="11"/>
+      <circle class="p" cx="100" cy="20" r="4"/><circle class="p" cx="180" cy="100" r="4"/><circle class="p" cx="100" cy="180" r="4"/><circle class="p" cx="20" cy="100" r="4"/>
+    </svg>
+  </div>
+</header>
+
+<div class="prog" aria-hidden="true"><div class="wrap"><div class="barra"><i id="bar"></i></div><span id="cont">0 de 10</span></div></div>
+
+<main class="wrap">
+<form id="f" novalidate>
+
+  <div class="q" id="q-nome" data-k="nome">
+    <label class="lb" for="nome"><span class="n">✎</span>Qual é o teu nome?</label>
+    <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Teu nome">
+    <p class="erro">Coloca o teu nome pra eu saber de quem é o briefing.</p>
+  </div>
+
+  <div class="q" data-t="Nome da empresa e história">
+    <label class="lb" for="r1"><span class="n">1</span>Qual é o nome da empresa e por que esse nome? Tem alguma história por trás?</label>
+    <textarea id="r1"></textarea>
+  </div>
+
+  <div class="q" data-t="O que faz">
+    <label class="lb" for="r2"><span class="n">2</span>O que tu faz, explicado pra alguém que nunca ouviu falar disso?</label>
+    <textarea id="r2"></textarea>
+  </div>
+
+  <div class="q" data-t="Cliente mais comum">
+    <label class="lb" for="r3"><span class="n">3</span>Quem é o teu cliente mais comum?</label>
+    <p class="dica">Ex.: idade, profissão, o que ele procura.</p>
+    <textarea id="r3"></textarea>
+  </div>
+
+  <div class="q" data-t="Por que te escolhem">
+    <label class="lb" for="r4"><span class="n">4</span>Por que os clientes te escolhem e não um concorrente? O que eles costumam elogiar em ti?</label>
+    <p class="dica">Ex.: preço, rapidez, atendimento, tecnologia.</p>
+    <textarea id="r4"></textarea>
+  </div>
+
+  <div class="q" data-t="3 palavras">
+    <label class="lb" for="r5"><span class="n">5</span>Quais 3 palavras definem a tua empresa?</label>
+    <p class="dica">Ex.: confiável, rápida, acolhedora.</p>
+    <input type="text" id="r5">
+  </div>
+
+  <fieldset class="q" data-t="Personalidade" data-tipo="escala">
+    <legend><span class="n">6</span>Marca um lado em cada linha</legend>
+    <p class="dica">Escolhe o que tem mais a ver com a tua empresa.</p>
+    <div class="escala" id="escala"></div>
+  </fieldset>
+
+  <div class="q" data-t="Marca que admira">
+    <label class="lb" for="r7"><span class="n">7</span>Tem alguma marca que tu admira, de qualquer área? O que te chama atenção nela?</label>
+    <textarea id="r7"></textarea>
+  </div>
+
+  <div class="q" data-t="Cores e símbolos">
+    <label class="lb" for="r8"><span class="n">8</span>Tem alguma cor ou símbolo que tu curte? E algum que não quer de jeito nenhum?</label>
+    <p class="dica">Ex.: “gosto de azul, mas nada de vermelho”.</p>
+    <textarea id="r8"></textarea>
+  </div>
+
+  <div class="q" data-t="Logo atual">
+    <label class="lb" for="r9"><span class="n">9</span>Já tem uma logo? O que gosta e o que não gosta nela?</label>
+    <textarea id="r9" placeholder="Se não tiver, é só escrever “não tenho”."></textarea>
+  </div>
+
+  <fieldset class="q" data-t="Onde a logo vai aparecer" data-tipo="chips">
+    <legend><span class="n">10</span>Onde a logo vai aparecer mais?</legend>
+    <p class="dica">Pode marcar quantos quiser.</p>
+    <div class="chips" id="chips"></div>
+    <input type="text" id="r10o" aria-label="Outro lugar" placeholder="Outro lugar? Escreve aqui">
+  </fieldset>
+
+  <div class="acoes">
+    <button class="btn" type="submit">Terminei, enviar respostas
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <p class="nota">O que tu escreve fica salvo neste aparelho até enviar.</p>
+  </div>
+</form>
+
+<section id="envio" aria-live="polite">
+  <div class="pronto">
+    <h2>Valeu! Falta só enviar.</h2>
+    <p id="resumo">Toca em “Enviar pelo WhatsApp” e escolhe o Darisch na lista de contatos.</p>
+    <textarea id="texto" readonly aria-label="Respostas"></textarea>
+    <div class="bts">
+      <a class="btn" id="zap" href="https://api.whatsapp.com/send">Enviar pelo WhatsApp</a>
+    </div>
+    <p class="nota" id="aviso"></p>
+    <p class="nota"><button class="btn sec" id="voltar" type="button" style="min-height:44px;width:auto">Voltar e editar</button></p>
+  </div>
+</section>
+</main>
+
+<footer>Briefing de logo · por Darisch</footer>
+
+<script>
+{
+  const PARES=[["Séria","Descontraída"],["Jovem","Experiente"],["Tradicional","Moderna"],["Simples","Sofisticada"],["Popular","Exclusiva"]];
+  const LUGARES=["Instagram","Carro","Uniforme","Fachada","Documentos","Embalagem","Site","Cartão de visita"];
+  const CHAVE="briefing-logo-v1";
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  document.getElementById("escala").innerHTML=PARES.map((p,i)=>
+    `<div class="par" role="radiogroup" aria-label="${esc(p[0])} ou ${esc(p[1])}">`+
+    p.map((v,j)=>`<input type="radio" name="e${i}" id="e${i}${j}" value="${esc(v)}"><label for="e${i}${j}">${esc(v)}</label>`).join("")+
+    `</div>`).join("");
+  document.getElementById("chips").innerHTML=LUGARES.map((v,i)=>
+    `<input type="checkbox" id="c${i}" value="${esc(v)}"><label for="c${i}">${esc(v)}</label>`).join("");
+
+  const form=document.getElementById("f");
+  const qs=[...form.querySelectorAll(".q[data-t]")];
+  const nome=document.getElementById("nome");
+
+  const valor=q=>{
+    const t=q.dataset.tipo;
+    if(t==="escala"){
+      const r=PARES.map((p,i)=>{const c=q.querySelector(`input[name=e${i}]:checked`);return c?c.value:""}).filter(Boolean);
+      return r.join(", ");
+    }
+    if(t==="chips"){
+      const r=[...q.querySelectorAll("input[type=checkbox]:checked")].map(c=>c.value);
+      const o=document.getElementById("r10o").value.trim();if(o)r.push(o);
+      return r.join(", ");
+    }
+    const f=q.querySelector("textarea,input");return f.value.trim();
+  };
+
+  const bar=document.getElementById("bar"),cont=document.getElementById("cont");
+  const atualiza=()=>{
+    let n=0;qs.forEach(q=>{const ok=!!valor(q);q.classList.toggle("ok",ok);if(ok)n++});
+    bar.style.width=(n/qs.length*100)+"%";cont.textContent=`${n} de ${qs.length}`;
+  };
+
+  /* Rascunho salvo no aparelho */
+  const salva=()=>{
+    try{
+      const d={nome:nome.value,campos:{}};
+      form.querySelectorAll("textarea,input[type=text]").forEach(f=>d.campos[f.id]=f.value);
+      form.querySelectorAll("input[type=radio],input[type=checkbox]").forEach(f=>d.campos[f.id]=f.checked);
+      localStorage.setItem(CHAVE,JSON.stringify(d));
+    }catch(e){}
+  };
+  try{
+    const d=JSON.parse(localStorage.getItem(CHAVE)||"null");
+    if(d&&d.campos)Object.entries(d.campos).forEach(([id,v])=>{const f=document.getElementById(id);if(!f)return;if(typeof v==="boolean")f.checked=v;else f.value=v});
+  }catch(e){}
+
+  form.addEventListener("input",()=>{atualiza();salva();document.getElementById("q-nome").classList.remove("falta")});
+  form.addEventListener("change",()=>{atualiza();salva()});
+  atualiza();
+
+  const envio=document.getElementById("envio"),texto=document.getElementById("texto");
+  const zap=document.getElementById("zap"),aviso=document.getElementById("aviso"),resumo=document.getElementById("resumo");
+
+  form.addEventListener("submit",e=>{
+    e.preventDefault();
+    if(!nome.value.trim()){document.getElementById("q-nome").classList.add("falta");nome.focus();return}
+    let vazias=0;
+    const partes=qs.map((q,i)=>{const v=valor(q);if(!v)vazias++;return `*${i+1}. ${q.dataset.t}*\n${v||"(sem resposta)"}`});
+    const msg=`*Briefing de logo* — ${nome.value.trim()}\n\n`+partes.join("\n\n");
+    texto.value=msg;
+    zap.href="https://api.whatsapp.com/send?text="+encodeURIComponent(msg);
+    resumo.textContent=(vazias?`Ficaram ${vazias} sem resposta, mas tudo bem, pode enviar assim. `:"")+"Toca em “Enviar pelo WhatsApp” e escolhe o Darisch na lista de contatos.";
+    aviso.textContent="";
+    form.hidden=true;envio.classList.add("on");
+    envio.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+
+  document.getElementById("voltar").addEventListener("click",()=>{envio.classList.remove("on");form.hidden=false;form.scrollIntoView({behavior:"smooth"})});
+}
+</script>
+</body>
+</html>
